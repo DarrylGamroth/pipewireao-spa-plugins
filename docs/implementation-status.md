@@ -20,6 +20,8 @@ evidence can support.
 
 ## Bounded queue module
 
+The following evidence covers the standalone implementation. The [native queue](queue.md) ships with PipeWireAO 4.0.9.
+
 | ID | Requirement | Implementation | Evidence | Status |
 | --- | --- | --- | --- | --- |
 | QUEUE-001 | Expose an ordinary complete-buffer ndarray or raw-video boundary. | `libpipewire-module-queue` creates persistent standard input/output `pw_stream` nodes and publishes the exact `application/ndarray` or `video/raw` format only after input negotiation. | In-process tests observe both nodes before producer linking, then transfer exact ndarray and raw-video formats through both storage modes. | Verified for tested ndarray and raw-video formats |

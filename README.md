@@ -11,9 +11,12 @@ turned into a native operating-system package.
 
 ## Components
 
+PipeWireAO 4.0.9 ships the bounded queue module and the discard SPA factory.
+See the [queue contract](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.9/docs/queue.md) and [discard sink](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.9/docs/discard.md).
+
 | Component | Purpose | External dependency | Visibility |
 | --- | --- | --- | --- |
-| [`core`](https://github.com/DarrylGamroth/pipewireao-spa-plugins-core) | SDK-independent plugins, transforms, decoders, queue module, and public development headers | None | Public |
+| [`core`](https://github.com/DarrylGamroth/pipewireao-spa-plugins-core) | SDK-independent plugins, transforms, decoders, and public development headers | None | Public |
 | [`fits`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-fits) | FITS sequence and simulated camera source | CFITSIO | Public |
 | [`aravis`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-aravis) | Experimental Aravis camera source | Aravis | Public |
 | [`imagestreamio`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-imagestreamio) | ImageStreamIO shared-memory bridge | ImageStreamIO | Public |
