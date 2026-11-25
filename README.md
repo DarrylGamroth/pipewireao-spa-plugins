@@ -11,8 +11,8 @@ turned into a native operating-system package.
 
 ## Components
 
-PipeWireAO 4.0.9 ships the bounded queue module and the discard SPA factory.
-See the [queue contract](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.9/docs/queue.md) and [discard sink](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.9/docs/discard.md).
+PipeWireAO 4.0.10 ships the bounded queue module and the discard SPA factory.
+See the [queue contract](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.10/docs/queue.md) and [discard sink](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.10/docs/discard.md).
 
 | Component | Purpose | External dependency | Visibility |
 | --- | --- | --- | --- |

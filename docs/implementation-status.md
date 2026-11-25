@@ -20,7 +20,7 @@ evidence can support.
 
 ## Bounded queue module
 
-The following evidence covers the standalone implementation. The [native queue](queue.md) ships with PipeWireAO 4.0.9.
+The following evidence covers the standalone implementation. The [native queue](queue.md) ships with PipeWireAO 4.0.10.
 
 | ID | Requirement | Implementation | Evidence | Status |
 | --- | --- | --- | --- | --- |
