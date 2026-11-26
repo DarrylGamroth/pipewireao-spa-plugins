@@ -22,6 +22,11 @@
       "visibility": "public",
       "packages": ["pipewireao-spa-plugin-imagestreamio"]
     },
+    "iris": {
+      "repository": "DarrylGamroth/pipewireao-spa-plugin-iris",
+      "visibility": "public",
+      "packages": []
+    },
     "alpao": {
       "repository": "DarrylGamroth/pipewireao-spa-plugin-alpao",
       "visibility": "private",

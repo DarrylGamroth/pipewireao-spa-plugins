@@ -20,6 +20,7 @@ See the [queue contract](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.1
 | [`fits`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-fits) | FITS sequence and simulated camera source | CFITSIO | Public |
 | [`aravis`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-aravis) | Experimental Aravis camera source | Aravis | Public |
 | [`imagestreamio`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-imagestreamio) | ImageStreamIO shared-memory bridge | ImageStreamIO | Public |
+| [`iris`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris) | GenTL camera source | Iris GenTL; install the camera's GenTL producer separately | Public |
 | [`alpao`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-alpao) | ALPAO FGN command-normalization operator and deformable-mirror sink | ALPAO ASDK for the sink | Private |
 | [`egrabber`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-egrabber) | Euresys eGrabber camera integration | Euresys eGrabber SDK | Private |
 | [`bgapi2`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-bgapi2) | Baumer GAPI2 camera integration | Baumer GAPI SDK | Private |
@@ -35,6 +36,8 @@ private HERMES repository contains only the SDK-backed source.
 
 Machine-readable repository metadata is in
 [`repositories.json`](repositories.json).
+
+Iris SPA is available as a [plugin archive](https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris/releases).
 
 ## Compose a deployment
 
@@ -93,7 +96,7 @@ also includes Rust code exercised by the Meson SPA host tests.
 | Hamamatsu DCAM | [![GitHub Actions][private-ci-badge]][hamamatsu-ci] | [![Codecov][private-coverage-badge]][hamamatsu-coverage] | 65.85% | 90.14% | Pass |
 | HERMES | [![GitHub Actions][private-ci-badge]][hermes-ci] | [![Codecov][private-coverage-badge]][hermes-coverage] | 76.19% | 93.59% | Pass |
 | [HEART](https://github.com/DarrylGamroth/pipewireao-spa-plugin-heart#ci-and-coverage) | [![GitHub Actions][private-ci-badge]][heart-ci] | [![Codecov][private-coverage-badge]][heart-coverage] | 79.97% | 90.39% | Pass |
-| [Iris](https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris#ci-and-coverage) | [![GitHub Actions][private-ci-badge]][iris-ci] | [![Codecov][private-coverage-badge]][iris-coverage] | 76.11% | 90.07% | Pass |
+| [Iris](https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris#ci-and-coverage) | [![CI status][iris-ci-badge]][iris-ci] | [![Codecov coverage][iris-coverage-badge]][iris-coverage] | 76.11% | 90.07% | Pass |
 
 The native suites and Core's Rust suite passed locally. The table records
 software coverage for the workflow configurations, including SDK-independent
@@ -136,7 +139,9 @@ vendor dependencies and test fixtures to measure coverage.
 [hermes-coverage]: https://app.codecov.io/github/DarrylGamroth/pipewireao-spa-plugin-hermes
 [heart-ci]: https://github.com/DarrylGamroth/pipewireao-spa-plugin-heart/actions/workflows/ci.yml
 [heart-coverage]: https://app.codecov.io/github/DarrylGamroth/pipewireao-spa-plugin-heart
+[iris-ci-badge]: https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris/actions/workflows/ci.yml/badge.svg?branch=main
 [iris-ci]: https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris/actions/workflows/ci.yml
+[iris-coverage-badge]: https://codecov.io/gh/DarrylGamroth/pipewireao-spa-plugin-iris/branch/main/graph/badge.svg
 [iris-coverage]: https://app.codecov.io/github/DarrylGamroth/pipewireao-spa-plugin-iris
 
 ## History
