@@ -78,8 +78,9 @@ repositories use link badges that open the workflow or report for readers with
 access. Each plugin README describes which mocks, simulators, or
 SDK-independent code CI exercises.
 
-CI uses the line counts in its coverage reports. Badge percentages can differ
-because Codecov counts partially covered lines separately.
+The SPA workflows use the same line metric for the CI gate and Codecov.
+The upload retains every executed and missed line. The GitHub test artifact
+also contains the original LCOV reports with function and branch records.
 See [how Codecov calculates coverage](https://docs.codecov.com/docs/about-code-coverage).
 
 The coverage measurements below are from local runs on Debian 13 on 2026-11-18.
