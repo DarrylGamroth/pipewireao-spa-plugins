@@ -37,10 +37,10 @@
       "visibility": "private",
       "packages": ["pipewireao-spa-plugin-egrabber"]
     },
-    "bgapi2": {
-      "repository": "DarrylGamroth/pipewireao-spa-plugin-bgapi2",
+    "heart": {
+      "repository": "DarrylGamroth/pipewireao-spa-plugin-heart",
       "visibility": "private",
-      "packages": ["pipewireao-spa-plugin-bgapi2"]
+      "packages": []
     },
     "edtpdv": {
       "repository": "DarrylGamroth/pipewireao-spa-plugin-edtpdv",
