@@ -11,8 +11,8 @@ turned into a native operating-system package.
 
 ## Components
 
-PipeWireAO 4.0.10 ships the bounded queue module and the discard SPA factory.
-See the [queue contract](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.10/docs/queue.md) and [discard sink](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.10/docs/discard.md).
+PipeWireAO SDK 5 ships the bounded queue module and the discard SPA factory.
+See the [queue contract](https://github.com/DarrylGamroth/PipeWireAO/blob/337bd2bb1623747af6822b1d9c7844525a6b12fe/docs/queue.md) and [discard sink](https://github.com/DarrylGamroth/PipeWireAO/blob/337bd2bb1623747af6822b1d9c7844525a6b12fe/docs/discard.md).
 
 | Component | Purpose | External dependency | Visibility |
 | --- | --- | --- | --- |
@@ -21,9 +21,9 @@ See the [queue contract](https://github.com/DarrylGamroth/PipeWireAO/blob/v4.0.1
 | [`aravis`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-aravis) | Experimental Aravis camera source | Aravis | Public |
 | [`imagestreamio`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-imagestreamio) | ImageStreamIO shared-memory bridge | ImageStreamIO | Public |
 | [`iris`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris) | GenTL camera source | Iris GenTL; install the camera's GenTL producer separately | Public |
+| [`heart`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-heart) | HEART WFS, DM and telemetry sources and sinks | PipeWireAO | Private |
 | [`alpao`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-alpao) | ALPAO FGN command-normalization operator and deformable-mirror sink | ALPAO ASDK for the sink | Private |
 | [`egrabber`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-egrabber) | Euresys eGrabber camera integration | Euresys eGrabber SDK | Private |
-| [`bgapi2`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-bgapi2) | Baumer GAPI2 camera integration | Baumer GAPI SDK | Private |
 | [`edtpdv`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-edtpdv) | EDT PDV camera integration | EDT PDV SDK | Private |
 | [`flisdk`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-flisdk) | First Light Imaging camera integration | FliSdk; optional GenICam CLProtocol support | Private |
 | [`andor3`](https://github.com/DarrylGamroth/pipewireao-spa-plugin-andor3) | Andor SDK3 camera integration | Andor SDK3 | Private |
@@ -37,7 +37,12 @@ private HERMES repository contains only the SDK-backed source.
 Machine-readable repository metadata is in
 [`repositories.json`](repositories.json).
 
+Iris replaces BGAPI2 for GenTL camera deployments. Use the camera vendor's
+GenTL producer with Iris. Historical BGAPI2 measurements refer to the retired adapter.
 Iris SPA is available as a [plugin archive](https://github.com/DarrylGamroth/pipewireao-spa-plugin-iris/releases).
+
+See [SDK 5 buffer limits and validation](docs/sdk5-buffers.md) for the
+boundaries that apply to each integration.
 
 ## Compose a deployment
 
@@ -56,7 +61,7 @@ DESTDIR="$PWD/stage" meson install -C build
 The resulting `stage` tree can be copied into a target root filesystem,
 container image, appliance build, or package assembly step.
 
-Each source repository also contains Docker Bake targets for Debian- and
+Repositories with Docker Bake recipes include targets for Debian- and
 Ubuntu-based deployment images. Separate targets export `.deb` files when that
 format is useful. Those recipes are deployment conveniences; they are not the
 reason for, or a constraint on, the repository split. Debian-specific details
@@ -89,7 +94,6 @@ also includes Rust code exercised by the Meson SPA host tests.
 | ImageStreamIO | [![CI status][imagestreamio-ci-badge]][imagestreamio-ci] | [![Codecov coverage][imagestreamio-coverage-badge]][imagestreamio-coverage] | 63.39% | 91.84% | Pass |
 | ALPAO | [![GitHub Actions][private-ci-badge]][alpao-ci] | [![Codecov][private-coverage-badge]][alpao-coverage] | 82.65% | 90.53% | Pass |
 | eGrabber | [![GitHub Actions][private-ci-badge]][egrabber-ci] | [![Codecov][private-coverage-badge]][egrabber-coverage] | 94.47% | 94.47% | Pass |
-| BGAPI2 | [![GitHub Actions][private-ci-badge]][bgapi2-ci] | [![Codecov][private-coverage-badge]][bgapi2-coverage] | 97.73% | 97.73% | Pass |
 | EDT PDV | [![GitHub Actions][private-ci-badge]][edtpdv-ci] | [![Codecov][private-coverage-badge]][edtpdv-coverage] | 72.53% | 91.42% | Pass |
 | FliSdk | [![GitHub Actions][private-ci-badge]][flisdk-ci] | [![Codecov][private-coverage-badge]][flisdk-coverage] | 74.71% | 90.61% | Pass |
 | Andor SDK3 | [![GitHub Actions][private-ci-badge]][andor3-ci] | [![Codecov][private-coverage-badge]][andor3-coverage] | 69.49% | 90.13% | Pass |
@@ -100,7 +104,7 @@ also includes Rust code exercised by the Meson SPA host tests.
 
 The native suites and Core's Rust suite passed locally. The table records
 software coverage for the workflow configurations, including SDK-independent
-tests for eGrabber and BGAPI2. SDK-backed paths require the corresponding
+tests for eGrabber. SDK-backed paths require the corresponding
 vendor dependencies and test fixtures to measure coverage.
 
 [core-ci-badge]: https://github.com/DarrylGamroth/pipewireao-spa-plugins-core/actions/workflows/ci.yml/badge.svg?branch=main
@@ -125,8 +129,6 @@ vendor dependencies and test fixtures to measure coverage.
 [alpao-coverage]: https://app.codecov.io/github/DarrylGamroth/pipewireao-spa-plugin-alpao
 [egrabber-ci]: https://github.com/DarrylGamroth/pipewireao-spa-plugin-egrabber/actions/workflows/ci.yml
 [egrabber-coverage]: https://app.codecov.io/github/DarrylGamroth/pipewireao-spa-plugin-egrabber
-[bgapi2-ci]: https://github.com/DarrylGamroth/pipewireao-spa-plugin-bgapi2/actions/workflows/ci.yml
-[bgapi2-coverage]: https://app.codecov.io/github/DarrylGamroth/pipewireao-spa-plugin-bgapi2
 [edtpdv-ci]: https://github.com/DarrylGamroth/pipewireao-spa-plugin-edtpdv/actions/workflows/ci.yml
 [edtpdv-coverage]: https://app.codecov.io/github/DarrylGamroth/pipewireao-spa-plugin-edtpdv
 [flisdk-ci]: https://github.com/DarrylGamroth/pipewireao-spa-plugin-flisdk/actions/workflows/ci.yml

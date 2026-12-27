@@ -1,7 +1,7 @@
 # Debian and Ubuntu packages
 
-The component repositories produce one binary package for each independently
-installable integration. The core repository also produces the shared
+The following components provide Debian package recipes. Iris replaces BGAPI2
+and ships a plugin archive. HEART builds directly with Meson. The core repository also produces the shared
 development-header package.
 
 | Component | Binary package | Optional dependency boundary |
@@ -13,7 +13,6 @@ development-header package.
 | `imagestreamio` | `pipewireao-spa-plugin-imagestreamio` | ImageStreamIO |
 | `alpao` | `pipewireao-spa-plugin-alpao` | ALPAO FGN operator and ASDK sink |
 | `egrabber` | `pipewireao-spa-plugin-egrabber` | Euresys eGrabber |
-| `bgapi2` | `pipewireao-spa-plugin-bgapi2` | Baumer GAPI2 |
 | `edtpdv` | `pipewireao-spa-plugin-edtpdv` | EDT PDV |
 | `flisdk` | `pipewireao-spa-plugin-flisdk` | First Light Imaging FliSdk |
 | `andor3` | `pipewireao-spa-plugin-andor3` | Andor SDK3 |
